@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김현승의 간호 모험 일지 | 자기소개</title>
+  <!-- 폰트: 제목 '주아', 본문 '나눔스퀘어라운드', 게임 글씨 'Galmuri' -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 바깥 배경: 네 모서리 금장 장식 + 은은한 음표 -->
+  <svg class="corner c-tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#flourish" /></svg>
+  <svg class="corner c-tr" viewBox="0 0 200 200" aria-hidden="true"><use href="#flourish" /></svg>
+  <svg class="corner c-bl" viewBox="0 0 200 200" aria-hidden="true"><use href="#flourish" /></svg>
+  <svg class="corner c-br" viewBox="0 0 200 200" aria-hidden="true"><use href="#flourish" /></svg>
+  <div class="bg-notes" id="bg-notes" aria-hidden="true"></div>
+
+  <!-- 재사용하는 금장 소용돌이 장식 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1b8" />
+        <stop offset=".45" stop-color="#e2b64e" />
+        <stop offset=".7" stop-color="#b8862e" />
+        <stop offset="1" stop-color="#f6dc8a" />
+      </linearGradient>
+      <symbol id="flourish" viewBox="0 0 200 200">
+        <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+          <path stroke-width="7" d="M10 190 C 10 90, 60 30, 150 18" />
+          <path stroke-width="5" d="M150 18 C 185 14, 196 50, 168 58 C 148 63, 140 40, 158 36" />
+          <path stroke-width="5" d="M18 120 C 40 110, 70 118, 66 138 C 62 156, 40 150, 44 136" />
+          <path stroke-width="4" d="M40 70 C 70 74, 96 60, 92 40 C 88 24, 70 30, 76 44" />
+          <path stroke-width="4" d="M95 30 C 110 60, 140 70, 160 90" />
+        </g>
+        <g fill="url(#gold)">
+          <circle cx="160" cy="92" r="6" /><circle cx="10" cy="190" r="7" /><circle cx="44" cy="136" r="4" /><circle cx="76" cy="44" r="4" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== 시작 화면: 커튼이 열려요 ===================== -->
+  <div id="start-screen" class="start-screen">
+    <div class="curtain curtain-l"></div>
+    <div class="curtain curtain-r"></div>
+    <div class="start-plaque">
+      <p class="start-small">NURSING ADVENTURE</p>
+      <h1 class="start-title">현승의<br />간호 모험 일지</h1>
+      <canvas class="is-partner" data-px="zap" data-scale="4"></canvas>
+      <p class="blink">▶ PRESS START</p>
+      <p class="start-hint">클릭하거나 Enter 키를 누르면 막이 올라가요</p>
+    </div>
+  </div>
+
+  <!-- ===================== 상단 메뉴 ===================== -->
+  <header class="hud">
+    <div class="hud-left">
+      <div class="hud-avatar"><canvas data-px="nurse" data-scale="1"></canvas></div>
+      <div>
+        <div class="hud-name">현승 <span id="lv">Lv.21</span></div>
+        <div class="exp-wrap"><span>EXP</span><div class="exp-bar"><div id="exp-fill"></div></div></div>
+      </div>
+    </div>
+    <nav class="hud-menu" id="menu">
+      <a href="#profile" style="--rc:#2d5bd6">Profile</a>
+      <a href="#about" style="--rc:#ee8a2e">About Me</a>
+      <a href="#interests" style="--rc:#4fae62">Interests</a>
+      <a href="#strengths" style="--rc:#2fa9cc">Strengths</a>
+      <a href="#hobbies" style="--rc:#d9a514">Hobbies</a>
+      <a href="#goal" style="--rc:#dc5a66">My Goal</a>
+    </nav>
+    <div class="hud-right">
+      <span class="dex-count">📖 도감 <b id="dex-count">0</b></span>
+      <button id="sound-btn" class="pixel-btn small" title="소리 켜기/끄기">♪ ON</button>
+    </div>
+  </header>
+
+  <!-- ===================== 극장(메인 무대) ===================== -->
+  <div class="theater">
+
+    <!-- 위쪽 커튼 + 타이틀 명판 -->
+    <div class="proscenium">
+      <div class="swag"></div>
+      <div class="side-curtain left"></div>
+      <div class="side-curtain right"></div>
+      <div class="cartouche">
+        <p>Nursing Trainer</p>
+        <h1>김현승의 간호 모험 일지</h1>
+        <span>Dankook Univ. · Nursing · 2nd Year</span>
+      </div>
+    </div>
+
+    <main class="stage">
+
+      <!-- ===================== HERO: 도트 숲 풍경 ===================== -->
+      <section class="hero">
+        <div class="hero-scene">
+          <canvas class="scene" data-scene="hero"></canvas>
+          <canvas class="cloud c1" data-px="cloud" data-scale="4"></canvas>
+          <canvas class="cloud c2" data-px="cloud" data-scale="3"></canvas>
+
+          <!-- 간호학생 현승 + 파트너 찌릿몬 -->
+          <canvas class="friend nurse-hero" style="left:36%" data-px="nurse" data-scale="3" data-say="현승: 안녕하세요! 저와 함께 모험을 떠나 볼까요?"></canvas>
+
+          <div class="partner-spot">
+            <div class="speech" id="partner-speech">나는 파트너 찌릿몬! 나를 눌러봐!</div>
+            <canvas id="partner" class="clickable is-partner" data-px="zap" data-scale="3"></canvas>
+          </div>
+
+          <p class="scene-hint">🌿 앞쪽 풀숲을 클릭하면 야생 몬스터가 나타나요!</p>
+          <div class="grass-field" id="grass-field"></div>
+        </div>
+
+        <div class="hero-text window">
+          <p class="tag">★ 오늘의 트레이너</p>
+          <h2>안녕하세요! 예비 간호사 <em>김현승</em>입니다</h2>
+          <p>새로운 지식을 배우는 게 즐겁고, 사람의 이야기를 끝까지 듣는 걸 잘해요.
+            디지털 기술을 잘 활용하면서도 환자의 마음을 이해하는, 신뢰받는 간호사를 꿈꿔요.</p>
+          <ul class="quick">
+            <li><b>🏫</b><span>단국대학교<br />간호학과 2학년</span></li>
+            <li><b>👂</b><span>특기<br />경청 & 함께 해결</span></li>
+            <li><b>🎻</b><span>요즘 푹 빠진 것<br />오케스트라 관람</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 01 PROFILE ===================== -->
+      <section id="profile" class="section">
+        <div class="ribbon-head" style="--rc:#2d5bd6">
+          <span class="medal">01</span><h2 class="ribbon">PROFILE · 트레이너 카드</h2>
+        <canvas class="peek" data-px="sprout" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">카드를 클릭하면 뒷면의 배지를 볼 수 있어요</p>
+
+        <div class="card-scene">
+          <div class="trainer-card" id="trainer-card">
+            <div class="card-face card-front">
+              <div class="card-head"><span>TRAINER CARD</span><span>IDNo. 25-0731</span></div>
+              <div class="card-body">
+                <div class="card-photo"><canvas data-px="nurse" data-scale="2"></canvas></div>
+                <table class="card-info">
+                  <tr><th>이름</th><td>김현승</td></tr>
+                  <tr><th>소속</th><td>단국대학교 간호학과 2학년</td></tr>
+                  <tr><th>특기</th><td>주의 깊게 경청하고 해결책을 함께 고민하기</td></tr>
+                  <tr><th>강점</th><td><span class="type t-blue">책임감</span><span class="type t-pink">공감</span><span class="type t-green">협업</span></td></tr>
+                  <tr><th>관심사</th><td>포켓몬 게임 · 오케스트라 · 발레 · 세계의 디저트</td></tr>
+                  <tr><th>파트너</th><td>찌릿몬 (전기 타입)</td></tr>
+                  <tr><th>꿈</th><td>신뢰받는 임상간호사 → 대학원 → 새로운 도전</td></tr>
+                </table>
+              </div>
+              <div class="card-foot">↻ 클릭해서 뒤집기</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-head"><span>BADGES</span><span>6 / 8</span></div>
+              <div class="badges">
+                <div class="badge" data-tip="기본간호학 실습 전 회차 출석"><i class="b1"></i>성실 배지</div>
+                <div class="badge" data-tip="조별과제 정리·조율 담당 3회"><i class="b2"></i>팀워크 배지</div>
+                <div class="badge" data-tip="친구들의 고민 상담 1순위"><i class="b3"></i>경청 배지</div>
+                <div class="badge" data-tip="음악과 함께 꾸준히 달리기"><i class="b4"></i>러닝 배지</div>
+                <div class="badge" data-tip="취미 발레 꾸준히 수강 중"><i class="b5"></i>발레 배지</div>
+                <div class="badge" data-tip="오케스트라 공연 관람 마니아"><i class="b6"></i>오케스트라 배지</div>
+                <div class="badge locked" data-tip="3학년 병원 실습을 마치면 획득"><i></i>???</div>
+                <div class="badge locked" data-tip="간호사 국가고시 합격 시 획득"><i></i>???</div>
+              </div>
+              <div class="card-foot">▶ 배지 위에 마우스를 올려보세요</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 02 ABOUT ME ===================== -->
+      <section id="about" class="section">
+        <div class="ribbon-head" style="--rc:#ee8a2e">
+          <span class="medal">02</span><h2 class="ribbon">ABOUT ME · 이야기</h2>
+        <canvas class="peek" data-px="drop" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">대화창을 클릭하면 다음 이야기로 넘어가요</p>
+
+        <div class="about-wrap">
+          <div class="about-scene">
+            <div class="mini-stage"><canvas data-px="nurse" data-scale="2"></canvas></div>
+            <div class="page-dots" id="page-dots"></div>
+          </div>
+          <div class="dialog clickable" id="about-dialog">
+            <div class="dialog-name">현승</div>
+            <p id="about-text"></p>
+            <span class="next-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <article class="window info-card">
+            <h3>📚 지금 배우는 중</h3>
+            <ul class="course">
+              <li><span>해부학</span><i style="--v:80%"></i></li>
+              <li><span>생리학</span><i style="--v:75%"></i></li>
+              <li><span>기본간호학</span><i style="--v:65%"></i></li>
+              <li><span>성인간호학</span><i style="--v:40%"></i></li>
+            </ul>
+          </article>
+          <article class="window info-card">
+            <h3>🌙 스트레스 해소법</h3>
+            <p>좋아하는 음악을 들으며 <b>달리기</b> → 예쁜 <b>디저트 카페</b>에서 달콤한 휴식 → 친밀한 사람들과 수다 한 판! 이 코스면 다시 힘이 나요.</p>
+          </article>
+          <article class="window info-card">
+            <h3>🏷️ 나를 표현하는 키워드</h3>
+            <div class="keywords">
+              <span>#배움</span><span>#경청</span><span>#책임감</span><span>#모험심</span>
+              <span>#오케스트라</span><span>#발레</span><span>#러닝</span><span>#디저트</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== 03 INTERESTS ===================== -->
+      <section id="interests" class="section">
+        <div class="ribbon-head" style="--rc:#4fae62">
+          <span class="medal">03</span><h2 class="ribbon">INTERESTS · 관심사 도감</h2>
+        <canvas class="peek" data-px="jelly" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">??? 카드를 클릭해서 관심사를 도감에 등록해 보세요</p>
+        <div class="dex-grid" id="dex-grid"></div>
+      </section>
+
+      <!-- ===================== 04 STRENGTHS ===================== -->
+      <section id="strengths" class="section">
+        <div class="ribbon-head" style="--rc:#2fa9cc">
+          <span class="medal">04</span><h2 class="ribbon">STRENGTHS · 나의 강점</h2>
+        <canvas class="peek" data-px="ember" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">기술을 선택하면 찌릿몬이 배틀에서 사용해요</p>
+
+        <div class="strength-cards">
+          <article class="window s-card" style="--rc:#2d5bd6">
+            <h3>책임감</h3><p>맡은 일은 끝까지. 마감 전에 미리 끝내 두고, 실습 전엔 체크리스트로 여러 번 연습해요.</p>
+          </article>
+          <article class="window s-card" style="--rc:#e66a9a">
+            <h3>공감 능력</h3><p>해결책보다 “그랬구나”를 먼저 건네요. 상대의 입장에서 먼저 생각하는 사람이에요.</p>
+          </article>
+          <article class="window s-card" style="--rc:#4fae62">
+            <h3>협업 능력</h3><p>역할을 나누고 진행 상황을 공유해요. 오케스트라처럼 모두가 호흡을 맞추는 팀을 좋아해요.</p>
+          </article>
+          <article class="window s-card special" style="--rc:#d9a514">
+            <h3>경청 & 함께 해결 <small>특기</small></h3><p>상대의 말을 주의 깊게 끝까지 듣고, 해결책을 함께 고민해요. 환자의 작은 변화도 놓치지 않는 힘이 될 거예요.</p>
+          </article>
+        </div>
+
+        <div class="battle">
+          <div class="battle-field">
+            <canvas class="scene" data-scene="battle"></canvas>
+            <div class="foe">
+              <div class="hp-box">
+                <b>과제 마감몬</b> <small>Lv.30</small>
+                <div class="hp"><span>HP</span><div class="hp-bar"><div id="foe-hp"></div></div></div>
+              </div>
+              <div class="mon-on-plat"><canvas id="foe-sprite" data-px="deadline" data-scale="3"></canvas><canvas class="plat" data-px="platform" data-scale="2"></canvas></div>
+            </div>
+            <div class="ally">
+              <div class="mon-on-plat"><canvas id="ally-sprite" class="is-partner" data-px="zap" data-scale="4"></canvas><canvas class="plat" data-px="platform" data-scale="3"></canvas></div>
+              <div class="hp-box">
+                <b>찌릿몬</b> <small>Lv.21</small>
+                <div class="hp"><span>HP</span><div class="hp-bar"><div style="width:100%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="battle-bottom">
+            <div class="dialog battle-msg"><p id="battle-text">야생의 과제 마감몬이 나타났다!<br />찌릿몬, 어떤 기술을 쓸까?</p></div>
+            <div class="moves" id="moves"></div>
+          </div>
+        </div>
+
+        <div class="stat-panel">
+          <h3>능력치</h3>
+          <div class="stat"><span>책임감</span><div class="stat-bar"><i style="--v:95%"></i></div><b>95</b></div>
+          <div class="stat"><span>공감 능력</span><div class="stat-bar"><i style="--v:92%"></i></div><b>92</b></div>
+          <div class="stat"><span>협업 능력</span><div class="stat-bar"><i style="--v:90%"></i></div><b>90</b></div>
+          <div class="stat"><span>경청 ★</span><div class="stat-bar"><i style="--v:98%"></i></div><b>98</b></div>
+          <div class="stat"><span>적응력</span><div class="stat-bar"><i style="--v:85%"></i></div><b>85</b></div>
+          <div class="stat"><span>호기심</span><div class="stat-bar"><i style="--v:96%"></i></div><b>96</b></div>
+        </div>
+      </section>
+
+      <!-- ===================== 05 HOBBIES ===================== -->
+      <section id="hobbies" class="section">
+        <div class="ribbon-head" style="--rc:#d9a514">
+          <span class="medal">05</span><h2 class="ribbon">HOBBIES · 가방</h2>
+        <canvas class="peek" data-px="honey" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">아이템을 고르고 [사용한다]를 눌러보세요</p>
+        <div class="bag">
+          <ul class="bag-list window" id="bag-list"></ul>
+          <div class="bag-detail window">
+            <div class="item-stage"><canvas id="item-big" data-scale="5"></canvas></div>
+            <h3 id="item-name"></h3>
+            <p id="item-desc"></p>
+            <button class="pixel-btn" id="use-item">사용한다</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 06 MY GOAL ===================== -->
+      <section id="goal" class="section">
+        <div class="ribbon-head" style="--rc:#dc5a66">
+          <span class="medal">06</span><h2 class="ribbon">MY GOAL · 모험 지도</h2>
+        <canvas class="peek" data-px="pebble" data-scale="2" title="안녕!"></canvas></div>
+        <p class="section-sub">지도 위의 마을을 클릭해서 앞으로의 여정을 확인하세요</p>
+
+        <div class="map-wrap">
+          <div class="map" id="map">
+            <canvas class="scene" data-scene="map"></canvas>
+            <canvas id="map-walker" class="map-walker" data-px="nurse" data-scale="1"></canvas>
+          </div>
+          <div class="dialog map-info" id="map-info">
+            <div class="dialog-name" id="map-town">새싹마을 · 지금 여기!</div>
+            <p id="map-text"></p>
+          </div>
+        </div>
+
+        <div class="dream window">
+          <p class="tag">★ 동경하는 삶의 방식</p>
+          <p class="dream-quote">“어떤 환경에서도 잘 적응하고,<br />언제나 모험심을 잃지 않는 사람”</p>
+          <p>새로운 병동, 새로운 기술, 새로운 사람을 만나도 겁내기보다 설레는 마음으로 한 걸음 먼저 내딛고 싶어요.
+            간호사가 된 뒤에도 꾸준히 공부하고, 대학원과 새로운 직업에 도전하며 모험을 이어갈 거예요.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 아래쪽 금장 명판 -->
+    <div class="stage-floor">
+      <div class="plaque">Trainer Edition · Lv.21 / 2026</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 김현승 · 단국대학교 간호학과</p>
+    <p class="secret">tip: 키보드로 ↑ ↑ ↓ ↓ 를 입력하면 비밀이 있어요…</p>
+  </footer>
+
+  <!-- ===================== 야생 조우 팝업 (도트 게임) ===================== -->
+  <div class="modal" id="encounter">
+    <div class="modal-box">
+      <div class="encounter-flash"></div>
+      <div class="wild-stage"><canvas class="scene" data-scene="battle"></canvas><canvas id="wild-sprite" data-px="sprout" data-scale="4"></canvas></div>
+      <div class="dialog"><p id="wild-text"></p></div>
+      <div class="encounter-actions" id="encounter-actions">
+        <button class="pixel-btn" data-act="talk">대화한다</button>
+        <button class="pixel-btn" data-act="catch">캡슐 던지기</button>
+        <button class="pixel-btn" data-act="run">도망친다</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/pixel-engine.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
